@@ -477,8 +477,8 @@ add_action("admin_menu", "my_custom_data_admin_menu");
 function my_custom_data_admin_menu()
 {
     add_menu_page(
-        "Custom Data",
-        "Custom Data",
+        "GOT Data",
+        "GOT Data",
         "manage_options",
         "custom-data",
         "custom_data_admin_page",
@@ -758,7 +758,7 @@ function display_data_table() {
                     </p>
                 </form>
             </div>
-        </div>';
+        </div>
 
         
         
@@ -1240,35 +1240,58 @@ $('#mobile_number').on('input', function() {
     border: 1px solid #ccd0d4;
     background: #fff;
     border-radius: 4px;
-        text-align: left;
+    text-align: left;
 }
+
 .search-result-table {
     width: 100%;
     border-collapse: collapse;
     margin-top: 15px;
 }
+
 .search-result-table th,
 .search-result-table td {
     padding: 12px;
     border: 1px solid #ccd0d4;
     text-align: left;
 }
+
 .search-result-table th {
     background: #f1f1f1;
     font-weight: bold;
     width: 150px;
 }
-.notice p{
+
+.notice p {
     margin: 0;
 }
-.got-disclaimer h5{
-    font-size:0.875rem;
+
+.got-disclaimer h5 {
+    font-size: 0.875rem;
 }
-.got-disclaimer{
-    font-size:0.75rem
+
+.got-disclaimer {
+    font-size: 0.75rem;
 }
-.got-disclaimer p{
-margin-bottom:0.25rem
+
+.got-disclaimer p {
+    margin-bottom: 0.25rem;
+}
+
+/* Default: Mobile */
+.table-desktop {
+    display: none;
+}
+
+/* Desktop */
+@media screen and (min-width: 992px) {
+    .table-mobile {
+        display: none;
+    }
+
+    .table-desktop {
+        display: table;
+    }
 }
 </style>
 
@@ -1306,7 +1329,7 @@ function handle_search_by_lotnumber_ajax(){
     if ($data) { ?>
         <h4>Grow Out Test (GOT) Result</h4>
         <div class="table-responsive">
-            <table class="table table-striped">
+            <table class="table table-striped table-desktop">
                 <tbody>
                     <tr>
                         <th>Lot Number</th>
@@ -1329,14 +1352,40 @@ function handle_search_by_lotnumber_ajax(){
                     </tr>
                 </tbody>
             </table>
+              <table class="table table-striped table-mobile">
+                <tbody>
+                    <tr>
+                        <th>Lot Number</th>
+                        <td><?= esc_html($data->lotnumber)?></td>
+                    </tr>
+                     <tr>
+                       <th>Crop Name</th>
+                        <td><?= esc_html($data->crop_name)?></td> 
+                    </tr>
+                     <tr>
+                        <th>Variety Name</th>
+                        <td><?= esc_html($data->variety_name)?></td>
+                    </tr>
+                     <tr>
+                       <th>Genetic Purity (%)</th>
+                        <td><?= esc_html($data->genetic_purity) ?>%</td>
+                    </tr>
+                     <tr>
+                       <th>Germination (%)</th>
+                        <td><?= esc_html($data->germination) ?>%</td>
+                    </tr>
+                     <tr>
+                        <th>Packing Size</th>
+                        <td><?= esc_html($data->packing_size) ?></td>
+                    </tr>
+                     <tr>
+                       <th>Seed Count</th>
+                        <td><?= esc_html($data->seed_count) ?></td>
+                    </tr>
+                </tbody>
+            </table>
         </div>
-        <div>
-          
-
-
-
-
-        </div>
+        
         <div class="got-disclaimer">
    <?php
 $title = get_field('disclaimer_title', 'option');
