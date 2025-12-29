@@ -18,44 +18,53 @@ function register_got_disclaimer_acf_fields() {
         return;
     }
 
-    acf_add_local_field_group([
-        'key'   => 'group_got_disclaimer',
-        'title' => 'GOT Disclaimer',
-        'fields' => [
-            [
-                'key'   => 'field_disclaimer_title',
-                'label' => 'Disclaimer Title',
-                'name'  => 'disclaimer_title',
-                'type'  => 'text',
-                'default_value' => 'Disclaimer:',
-            ],
-            [
-                'key'   => 'field_disclaimer_points',
-                'label' => 'Disclaimer Points',
-                'name'  => 'disclaimer_points',
-                'type'  => 'repeater',
-                'button_label' => 'Add Point',
-                'sub_fields' => [
-                    [
-                        'key'   => 'field_disclaimer_point_text',
-                        'label' => 'Point',
-                        'name'  => 'point_text',
-                        'type'  => 'textarea',
-                        'rows'  => 1,
-                    ],
+acf_add_local_field_group([
+    'key'   => 'group_got_disclaimer',
+    'title' => 'GOT Disclaimer',
+    'fields' => [
+        [
+            'key'   => 'field_disclaimer_title',
+            'label' => 'Disclaimer Title',
+            'name'  => 'disclaimer_title',
+            'type'  => 'text',
+            'default_value' => 'Disclaimer:',
+        ],
+        [
+            'key'   => 'field_disclaimer_search_title',
+            'label' => 'Search Title',
+            'name'  => 'disclaimer_search_title',
+            'type'  => 'text',
+            'instructions' => 'Title used for search section or search results',
+            'placeholder'  => 'Enter search title',
+        ],
+        [
+            'key'   => 'field_disclaimer_points',
+            'label' => 'Disclaimer Points',
+            'name'  => 'disclaimer_points',
+            'type'  => 'repeater',
+            'button_label' => 'Add Point',
+            'sub_fields' => [
+                [
+                    'key'   => 'field_disclaimer_point_text',
+                    'label' => 'Point',
+                    'name'  => 'point_text',
+                    'type'  => 'textarea',
+                    'rows'  => 1,
                 ],
             ],
         ],
-        'location' => [
+    ],
+    'location' => [
+        [
             [
-               [
-                "param"    => "options_page",
-                "operator" => "==",
-                "value"    => "global-settings",
-            ],
+                'param'    => 'options_page',
+                'operator' => '==',
+                'value'    => 'global-settings',
             ],
         ],
-    ]);
+    ],
+]);
+
 }
 
 
@@ -670,8 +679,8 @@ function display_data_table() {
             echo '<td>' . esc_html($data->crop_name) . '</td>';
             echo '<td>' . esc_html($data->variety_name) . '</td>';
             echo '<td>' . esc_html($data->date_of_testing) . '</td>';
-            echo '<td>' . esc_html($data->genetic_purity) . '%</td>';
-            echo '<td>' . esc_html($data->germination) . '%</td>';
+            echo '<td>' . esc_html($data->genetic_purity) . ' %</td>';
+            echo '<td>' . esc_html($data->germination) . ' %</td>';
             echo '<td>' . esc_html($data->packing_size) . '</td>';
             echo '<td>' . esc_html($data->seed_count) . '</td>';
             echo '<td>' . esc_html($data->created_at) . '</td>';
@@ -815,9 +824,7 @@ function display_data_table() {
                 closeEditModal();
             }
         });
-        </script>';
-
-        // Pagination links
+        </script>
         <?php if ($total_pages > 1) {
             $base_url = remove_query_arg('paged');
             echo '<div style="margin-top:12px;">';
@@ -1086,7 +1093,9 @@ function custom_data_search_shortcode($atts){
     ob_start(); ?>
     
 <div id="custom-data-search-container">
-    <h3>Search Data by Lot Number</h3>
+
+<?php $search_title = get_field('disclaimer_search_title', 'option');?>
+    <h3><?php echo esc_html($search_title)?></h3>
     
     <div id="search-message-area"></div>
     
@@ -1096,7 +1105,7 @@ function custom_data_search_shortcode($atts){
             <input type="text" name="lotnumber_search" id="lotnumber_search" required class="form-control" maxlength="8"/>
         </div>
         <div class="col-md-12 col-xl-6 form-group">
-            <label for="mobile_number">Mobile Number</label>
+            <label for="mobile_number">Farmer Mobile Number</label>
             <input type="text" name="mobile_number" id="mobile_number" required class="form-control" maxlength="10"/>
         </div>
         <div class="col-md-12 form-group lot_number_search_actions">
