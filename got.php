@@ -117,7 +117,7 @@ function search_logs_admin_page() {
     $total_pages = $per_page > 0 ? ceil($total / $per_page) : 1;
     ?>
     <div class="wrap">
-        <h1>Search Logs</h1>
+        <h1>GOT Enquiry</h1>
         <p>Total entries: <?php echo esc_html($total); ?></p>
 
         <?php if ($results && count($results) > 0): ?>
@@ -488,8 +488,8 @@ function my_custom_data_admin_menu()
     // Submenu: Search Logs (display entries from the search_logs table)
     add_submenu_page(
         "custom-data",
-        "Search Logs",
-        "Search Logs",
+        "GOT Enquiry",
+        "GOT Enquiry",
         "manage_options",
         "custom-data-search-logs",
         "search_logs_admin_page"
